@@ -247,7 +247,7 @@ fingerprint drivers self-gate on SPI chip-ID reads with cross-driver exclusion.
 
 NFC is fitted only on `camellian` and `camellianp`. On `camellia` the hardware
 is absent and its absence is correct rather than a fault; the stack ships and is
-gated on the SKU exactly as stock does it.
+gated on the SKU exactly as stock does it. Verified working on `camellian`.
 
 ## Prebuilts
 

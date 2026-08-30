@@ -245,8 +245,8 @@ it, so your data is preserved.
 - **NFC** is only fitted on `camellian` and `camellianp` units (Global and POCO
   Global). On `camellia` the hardware is absent, and its absence is correct
   rather than a fault. The NFC stack ships and is gated on the SKU exactly as
-  stock does it, but since no NFC-equipped unit was available it has never
-  actually run.
+  stock does it. Verified working on a `camellian` unit; `camellianp` still
+  has not been tried, but it shares the SKU gating and the same hardware.
 - **Recovery has no touch input.** Use the volume keys to move and power to
   select.
 - One build covers all five model numbers. Both touchscreen controllers, both

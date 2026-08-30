@@ -63,7 +63,7 @@ this device.
 | Audio, sensors, fingerprint, IR blaster | works |
 | 90 Hz display, touch, auto-brightness | works |
 | LiveDisplay including Outdoor mode | works |
-| NFC (`camellian` / `camellianp` only) | untested; hardware absent on other SKUs |
+| NFC (`camellian` / `camellianp` only) | works; hardware absent on other SKUs |
 | Per-app firewall, Data Saver | works |
 | Wi-Fi hotspot including tethered DNS | works |
 | 32-bit apps (`armeabi-v7a`) | works |
