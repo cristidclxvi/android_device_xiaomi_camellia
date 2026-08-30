@@ -10,6 +10,7 @@ genfscon sysfs /devices/platform/11f00000.i2c6/i2c-6/6-0058/vmax                
 # matching. This is the write path for charging control; do not widen it to
 # the directory, which would hand the HAL every other battery node too.
 genfscon sysfs /devices/platform/battery/power_supply/battery/charge_enabled              u:object_r:sysfs_charge_control:s0
+genfscon sysfs /devices/platform/charger/fast_charge                                     u:object_r:sysfs_charge_control:s0
 
 # Fingerprint
 genfscon sysfs /devices/platform/fingerprint                                             u:object_r:vendor_fingerprint_data_file:s0

@@ -183,3 +183,6 @@
 # and its coldboot replay covers a power supply that registered before
 # ueventd started.
 /sys/devices/platform/battery/power_supply/battery   charge_enabled   0664  system   system
+
+# Fast charge, same HAL and same reasoning as charge_enabled above.
+/sys/devices/platform/charger                        fast_charge      0664  system   system

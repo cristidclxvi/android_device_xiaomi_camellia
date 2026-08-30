@@ -132,6 +132,15 @@ $(call soong_config_set,lineage_health,charging_control_charging_enabled,1)
 $(call soong_config_set,lineage_health,charging_control_charging_disabled,0)
 $(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,true)
 
+# Fast charge, served by the same HAL binary. fast_charge gates the high
+# voltage algorithms (PE/PE2.0/PD/PE4/PE5); 0 pins the charger to plain 5V.
+# Only two modes are declared: the HAL derives its supported modes from which
+# value strings are defined, and this charger has no tier above PE5.0, so
+# leaving super_fast_charge unset is what correctly reports two modes.
+$(call soong_config_set,lineage_health,fast_charge_node,/sys/devices/platform/charger/fast_charge)
+$(call soong_config_set,lineage_health,fast_charge_value_none,0)
+$(call soong_config_set,lineage_health,fast_charge_value_fast_charge,1)
+
 # HotwordEnrollement app permissions
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
