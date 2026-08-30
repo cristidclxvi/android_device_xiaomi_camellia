@@ -112,6 +112,26 @@ PRODUCT_PACKAGES += \
     android.hardware.health-service.mediatek \
     android.hardware.health-service.mediatek-recovery
 
+# Charging control. The kernel exposes charge_enabled on the battery power
+# supply (a commit in kernel/xiaomi/camellia); this HAL is what Settings talks
+# to, and config_chargingControlEnabled in LineageSDKOverlayCamellia is what
+# makes the Settings entry visible.
+#
+# The path is pinned rather than left to the HAL's autodetection: input_suspend
+# is also present on this tree and comes earlier in the HAL's probe list, but
+# it goes through enable_powerpath() and cuts VBUS outright. charge_enabled
+# only gates the charger, so VBUS keeps feeding the system and the battery
+# genuinely holds at the limit instead of sagging and being topped back up.
+# Measured on device: 415 mA before, 1.8 mA after, which is what bypass means
+# here and what makes lineage-sdk drop its recharge margin.
+PRODUCT_PACKAGES += \
+    vendor.lineage.health-service.default
+
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/class/power_supply/battery/charge_enabled)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,1)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,0)
+$(call soong_config_set_bool,lineage_health,charging_control_supports_bypass,true)
+
 # HotwordEnrollement app permissions
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
@@ -263,6 +283,7 @@ PRODUCT_ENFORCE_RRO_TARGETS := *
 PRODUCT_PACKAGES += \
     CarrierConfigOverlayCamellia \
     FrameworksResOverlayCamellia \
+    LineageSDKOverlayCamellia \
     SettingsOverlayCamellia \
     SystemUIOverlayCamellia \
     TelephonyOverlayCamellia \

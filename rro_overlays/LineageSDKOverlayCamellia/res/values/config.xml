@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- The kernel exposes charge_enabled on the battery power supply and
+         vendor.lineage.health-service.default is built to drive it. Without
+         this the Settings entry stays hidden even though the HAL is up.
+
+         The remaining knobs stay at their upstream defaults on purpose:
+         charge_enabled only gates the charger and leaves the power path up,
+         so the HAL reports BYPASS and lineage-sdk's Toggle provider skips
+         config_chargingControlBatteryRechargeMargin altogether. -->
+    <bool name="config_chargingControlEnabled">true</bool>
+</resources>

@@ -1,0 +1,9 @@
+# The charging control HAL writes 0/1 to charge_enabled to hold the battery at
+# the configured level. Only that node is granted; genfs_contexts carves it out
+# of the battery power supply for exactly this reason.
+allow hal_lineage_health_default sysfs_charge_control:file rw_file_perms;
+
+# /sys/class/power_supply/battery is a symlink into /sys/devices, so the HAL
+# has to walk both paths to reach the node.
+allow hal_lineage_health_default sysfs:dir search;
+allow hal_lineage_health_default sysfs_batteryinfo:dir search;

@@ -174,3 +174,12 @@
 # startup, and because its vintf fragment declares ISunlightEnhancement,
 # system_server blocks waiting for it and the device never finishes booting.
 /sys/devices/platform/14000000.dispsys_config   mtk_fb_hbm   0664  system   system
+
+# Charging control, driven by vendor.lineage.health-service.default.
+# power_supply exports charge_enabled root-owned 0644 and the HAL runs as
+# system, so the mode has to be widened. It belongs here rather than in an
+# init .rc: init is granted only { getattr read } on sysfs_type
+# (system/sepolicy/private/init.te), ueventd is the domain that has setattr,
+# and its coldboot replay covers a power supply that registered before
+# ueventd started.
+/sys/devices/platform/battery/power_supply/battery   charge_enabled   0664  system   system
