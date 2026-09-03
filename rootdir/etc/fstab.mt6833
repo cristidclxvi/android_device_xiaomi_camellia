@@ -101,8 +101,30 @@ product                              /product                  ext4     ro      
 /dev/block/by-name/seccfg            /seccfg                   emmc     defaults             defaults
 
 # ZRAM
-# No zram_backingdev_size: CONFIG_ZRAM_WRITEBACK is not set in this kernel
-# (nor in the stock defconfig), so backing_dev never appears and fs_mgr was
-# allocating a 1 GiB file at /data/per_boot/zram_swap every boot only to
-# throw it away.
-/dev/block/zram0                     none                      swap     defaults             zramsize=50%
+#
+# zramsize is 100% of RAM, not the AOSP default of 50%. That is only affordable
+# because CONFIG_ZRAM_WRITEBACK is now set in camellian_gl_defconfig: cold pages
+# leave RAM for the backing device instead of sitting in zsmalloc forever.
+# Without writeback, 3.5 GiB of zram content would cost about 1.4 GiB of real
+# RAM at the 2.56x lz4 ratio measured here, which would make things worse.
+#
+# Writeback does NOT add swap capacity -- a written-back page still holds its
+# slot in the zram device. zramsize is what sets capacity; writeback is what
+# makes a large capacity cheap in RAM. The two only work as a pair.
+#
+# Against swap_free_low_percentage=10 (see vendor.prop) this leaves 3.17 GiB of
+# swap usable before lmkd starts killing, against 1.41 GiB at the old 50%/20%
+# pair. That is the headroom the 2026-09-03 kill storm needed and did not have:
+# 3.6 GiB of RAM and this app set had left ActivityManager holding exactly one
+# cached process.
+#
+# 3G of backing device covers most of the zram device and costs only address
+# space -- the file is fallocated, and /data has tens of gigabytes free. What it
+# costs in practice is flash writes. ZramWriteback (frameworks/base) drives it
+# on its own once backing_dev is set, and its defaults are deliberately kept:
+# mark idle at 20 min, first writeback at 180 min, then every 24 h and only when
+# the device is idle. On a phone that charges overnight that lands the writeback
+# in the small hours, which is exactly before the morning wake-up that broke.
+# ro.zram.first_wb_delay_mins and ro.zram.periodic_wb_delay_hours tune it if the
+# once-a-day pass turns out not to be enough.
+/dev/block/zram0                     none                      swap     defaults             zramsize=100%,zram_backingdev_size=3G

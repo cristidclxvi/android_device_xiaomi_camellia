@@ -146,8 +146,18 @@ ro.hardware.kmsetkey=beanpod
 #                                     which is the aggressive background-app
 #                                     killing this ROM exists to avoid. Needs a
 #                                     deliberate experiment, not a copy.
+#
+# swap_free_low_percentage is 10, not stock's 20. It is a percentage of the
+# whole zram device, so at 20 lmkd started killing with 369 MiB of the 1.8 GiB
+# still free. This device idles at roughly 380 MiB free: about 10 MiB of margin
+# above the threshold. On 2026-09-03 a routine morning wake-up crossed it and
+# lmkd killed for six minutes, dropping min_score_adj to 0 -- it killed the
+# foreground app, took Gboard down four times and Launcher3 while it was TOP,
+# with PSI memory full avg10 at 74-86%. Nothing crashed, so there was no
+# tombstone and no dropbox entry; the only trace was lmkd's own killinfo.
+# 10 puts the threshold at 277 MiB against the wider zram set in fstab.mt6833.
 ro.lmk.psi_complete_stall_ms=300
-ro.lmk.swap_free_low_percentage=20
+ro.lmk.swap_free_low_percentage=10
 ro.lmk.swap_util_max=90
 
 # Media
