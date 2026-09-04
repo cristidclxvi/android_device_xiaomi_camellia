@@ -520,4 +520,11 @@
         <item>400.0</item>
     </array>
 
+    <!-- Enable Zram writeback feature to allow unused pages in zram be written to flash.
+         AOSP defaults this to false, and StorageManagerService gates
+         ZramWriteback.scheduleZramWriteback() on it, so without this the writeback job is
+         never even scheduled: /sys/block/zram0/backing_dev gets its loop device from
+         zram_backingdev_size in fstab.mt6833, bd_stat stays at zeros forever, and nothing
+         ever leaves RAM. That is the half of the pair that makes zramsize=100% affordable. -->
+    <bool name="config_zramWriteback">true</bool>
 </resources>
