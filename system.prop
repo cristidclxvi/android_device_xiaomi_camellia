@@ -1,3 +1,30 @@
+# zram writeback
+# ZramWriteback's defaults never fire on this device. It marks pages idle at
+# 20 min but only drains them after 180 min, then daily, and only while
+# JobScheduler considers the device idle -- which a phone in use never is.
+# Measured on 2026-09-05 after 2h50 of uptime: both jobs scheduled, bd_stat
+# still "0 0 0", nothing ever written back.
+#
+# Meanwhile zsmalloc had grown to 1032 MiB of the 3.6 GiB of RAM holding
+# 2.2 GiB of swapped pages, MemFree was down to 118 MiB, and lmkd had run 115
+# kills at min_score_adj 0 -- Launcher3 dying while TOP, Gboard in a loop. Not
+# swap exhaustion: SwapFree was 1.34 GiB, far above the threshold, and no kill
+# ever cited it. The swap was eating the RAM it was supposed to save.
+#
+# Draining it by hand moved 506109 pages (1.93 GiB) to the backing device and
+# took zsmalloc from 1032 MiB to 9 MiB, doubled MemAvailable from 582 MiB to
+# 1134 MiB, and collapsed the kill rate from 36/min to 1/min within five
+# minutes. The mechanism works; only its schedule was wrong.
+#
+# force_writeback drops the device-idle requirement, which is the one that
+# actually blocks it -- pressure here builds during use, not at rest. The cost
+# is flash writes during active use; the catch-up pass above wrote about 2 GiB,
+# but steady state only writes newly idle pages, so a couple of GiB a day
+# against a UFS endurance budget measured in hundreds of TB.
+ro.zram.first_wb_delay_mins=30
+ro.zram.periodic_wb_delay_hours=1
+zram.force_writeback=true
+
 # Media
 media.stagefright.thumbnail.prefer_hw_codecs=true
 
