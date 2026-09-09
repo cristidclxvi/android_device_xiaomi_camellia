@@ -1,0 +1,21 @@
+diff --git a/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java b/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java
+index 7f9fe21..96df67a 100644
+--- a/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java
++++ b/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java
+@@ -608,7 +608,15 @@ public class PhonePolicy implements AdapterService.BluetoothStateCallback {
+             if (prevState == STATE_CONNECTING || prevState == STATE_DISCONNECTING) {
+                 mDatabaseManager.setDisconnection(device, profile);
+             }
+-            handleAllProfilesDisconnected(device);
++            // A single profile can drop while the ACL and the other profiles stay up: a
++            // multipoint headset sends AVDTP ABORT on A2DP when it hands audio to its other
++            // source, and leaves HFP connected. Without this, nothing ever reconnects A2DP,
++            // because connectOtherProfile() is otherwise only reached from a STATE_CONNECTED
++            // transition and no profile transitions again. The retry sets bound this to one
++            // attempt until the profile connects once more.
++            if (!handleAllProfilesDisconnected(device)) {
++                connectOtherProfile(device);
++            }
+         }
+     }
+ 
