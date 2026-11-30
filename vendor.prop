@@ -329,5 +329,8 @@ ro.vendor.mediatek.version.release=alps-mp-s0.mp1.tc8sp-mt6785-V1.12.13_xiaomi.s
 
 # OTA updates: static JSON endpoint read by org.lineageos.updater
 # (SystemProperties key "lineage.updater.uri", see docs/OTA.md).
-# Point this at your own host, or remove the line to keep the official update server.
-lineage.updater.uri=https://cristidclxvi.github.io/android_device_xiaomi_camellia/ota/camellia.json
+# Deliberately commented out: an endpoint that does not answer yet makes the
+# updater report "unable to check for updates", which is worse than the current
+# "no updates available". Enable this line in the same commit that first
+# publishes ota/camellia.json, so the URL is live before any build ships it.
+#lineage.updater.uri=https://cristidclxvi.github.io/android_device_xiaomi_camellia/ota/camellia.json
