@@ -185,6 +185,25 @@ The files under `configs/` are extracted from the stock vendor image. They are
 byte-identical in any camellia tree because they all come out of the same MIUI
 image, not because one was copied from another.
 
+### Contributions
+
+These came from other people's forks and pull requests. Each was reviewed before
+it went in, some with changes the commit messages describe, and the commits keep
+their authors.
+
+- [fieldmar](https://github.com/fieldmar): found why VoLTE never registered and
+  fixed it; the Redmi Note 13 5G (`gold`) Wi-Fi and Bluetooth firmware; the
+  Codec2 patch that stops long video sessions from killing the decoder; the
+  Wi-Fi repeater hotspot.
+- [Clément Songis](https://github.com/clement-songis): LineageOS charging control
+  and the fast charge toggle, charging power reporting, zram writeback and the
+  lmkd tuning that goes with it, the A2DP reconnect patch, and NFC verification
+  on `camellian`.
+- [Sushrut1101](https://github.com/Sushrut1101) for dm700-devs, and crDroid, chose
+  and shipped that `gold` firmware set for camellia first.
+- [kasowskipawel-hub](https://github.com/kasowskipawel-hub) reviewed both of
+  fieldmar's pull requests on a POCO M3 Pro 5G.
+
 ## License
 
 Apache-2.0, see [LICENSE](LICENSE). Two files under `prebuilt/` are not covered
