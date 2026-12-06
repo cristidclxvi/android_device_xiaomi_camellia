@@ -16,8 +16,12 @@
  *
  * KEYING
  * ------
- * The model is a function of (sku, hwc), not sku alone: sku=camellia covers BOTH
- * the China M2103K19C and the India M2103K19I, which differ only by hwc.
+ * camelliap, camellian and camellianp each name exactly one model, so they key on
+ * sku alone. Only sku=camellia needs a second key: it covers BOTH the China
+ * M2103K19C and the India M2103K19I, which differ only by hwc. Do not require hwc
+ * anywhere else: not every bootloader passes androidboot.hwc. A Global
+ * M2103K19PG passes androidboot.rsc=camelliagl and no hwc at all, and keying its
+ * row on hwc dropped it to the catch-all, so it reported itself as an M2103K19C.
  *
  * NFC
  * ---
@@ -61,9 +65,9 @@ static const std::vector<variant_info> kVariants = {
     // hwc,      sku,           brand,   device,      marketname,           model,        board
     {"CN",      "camellia",   "Redmi", "camellia",  "Redmi Note 10 5G",   "M2103K19C", "camellia"},
     {"India",   "camellia",   "Redmi", "camellia",  "Redmi Note 10T 5G",  "M2103K19I", "camellia"},
-    {"India",   "camelliap",  "POCO",  "camellia",  "POCO M3 Pro 5G",     "M2103K19PI","camellia"},
-    {"Global",  "camellian",  "Redmi", "camellian", "Redmi Note 10 5G",   "M2103K19G", "camellian"},
-    {"Global",  "camellianp", "POCO",  "camellian", "POCO M3 Pro 5G",     "M2103K19PG","camellian"},
+    {"",        "camelliap",  "POCO",  "camellia",  "POCO M3 Pro 5G",     "M2103K19PI","camellia"},
+    {"",        "camellian",  "Redmi", "camellian", "Redmi Note 10 5G",   "M2103K19G", "camellian"},
+    {"",        "camellianp", "POCO",  "camellian", "POCO M3 Pro 5G",     "M2103K19PG","camellian"},
 
     /*
      * Catch-all. Upstream tables have none, which means an unmatched unit -

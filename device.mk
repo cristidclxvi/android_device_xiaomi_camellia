@@ -344,7 +344,7 @@ $(call soong_config_set_bool,android_hardware_mediatek_usb,audio_accessory_suppo
 $(call soong_config_set_bool,mediatek_wifi_hal,use_pre_u_qpr2_struct,true)
 
 # Per-variant device identity (brand/device/model/marketname/board), keyed on
-# (ro.boot.hwc, ro.boot.product.hardware.sku). Necessary because
+# ro.boot.product.hardware.sku, plus ro.boot.hwc for sku=camellia. Necessary because
 # ro.product.property_source_order puts odm first and the odm build.prop
 # hardcodes the CN model, so configs/sku/*.prop cannot fix the user-visible
 # identity. system/core/init/Android.bp whole-static-links whatever this names.

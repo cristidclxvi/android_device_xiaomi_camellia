@@ -234,12 +234,13 @@ changes tuning, not routing.
 
 ## Multi-variant
 
-LK reads a board-ID ADC and emits `pcba_config`, `androidboot.rsc`,
-`androidboot.hwc` and `androidboot.product.hardware.sku`. The model is a
-function of **(sku, rsc)**, not sku alone — `sku=camellia` covers both
-M2103K19C and M2103K19I. `libinit/` resolves identity from that pair and
-includes a catch-all entry so an unrecognised unit gets sane defaults rather
-than silently reporting the wrong device.
+LK reads a board-ID ADC and emits `pcba_config`, `androidboot.rsc` and
+`androidboot.product.hardware.sku`, and on some units `androidboot.hwc` (a
+Global M2103K19PG passes `rsc=camelliagl` and no `hwc` at all). `camelliap`,
+`camellian` and `camellianp` each name exactly one model, so `libinit/` keys
+them on the sku alone. `sku=camellia` covers both M2103K19C and M2103K19I, which
+only `hwc` tells apart. A catch-all entry gives an unrecognised unit sane
+defaults rather than letting it silently report the wrong device.
 
 Selection of the actual hardware is runtime and happens below us: panels and
 touch on `LCM_name=`, backlight on `:bklic=`, cameras by I2C ID, and both
