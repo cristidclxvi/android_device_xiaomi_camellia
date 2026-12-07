@@ -1,0 +1,138 @@
+diff --git a/service/java/com/android/server/wifi/SoftApManager.java b/service/java/com/android/server/wifi/SoftApManager.java
+index d12e5b31f7..4176563f7a 100644
+--- a/service/java/com/android/server/wifi/SoftApManager.java
++++ b/service/java/com/android/server/wifi/SoftApManager.java
+@@ -892,6 +892,102 @@ public class SoftApManager implements ActiveModeManager {
+         return true;
+     }
+ 
++    /**
++     * Returns the band of {@code cmm}'s connection when a soft AP limited to {@code apBands}
++     * cannot run at the same time as that connection, or 0 when it can or when it does not
++     * matter.
++     *
++     * A chip that cannot run the STA's band together with another band serves a soft AP on that
++     * other band only by switching its one radio between the two channels (multi-channel
++     * concurrency). On a single-radio MediaTek MT6833 (1x1, no DBDC) that leaves about 1 Mbit/s
++     * through the hotspot and adds 130 to 210 ms to the STA link. With the STA's band allowed,
++     * the driver's ACS starts the AP on the STA's own channel instead.
++     *
++     * The STA's band is reported only when the AP may use the STA's channel (it is in the soft
++     * AP capability's channel list for that band), so a STA on a channel the AP cannot use, such
++     * as a DFS channel, leaves the AP configuration alone.
++     */
++    private @SoftApConfiguration.BandType int getStaBandTheApMustShare(
++            @NonNull ClientModeManager cmm, @SoftApConfiguration.BandType int apBands) {
++        WifiInfo staInfo = cmm.getConnectionInfo();
++        String staInterface = cmm.getInterfaceName();
++        if (staInfo == null || staInterface == null) {
++            return 0;
++        }
++        int staFreq = staInfo.getFrequency();
++        int staBand = ApConfigUtil.convertFrequencyToBand(staFreq);
++        if (staFreq <= 0 || staBand <= 0 || (apBands & staBand) != 0) {
++            return 0;
++        }
++        int staChannel = ScanResult.convertFrequencyMhzToChannelIfSupported(staFreq);
++        if (Arrays.stream(mCurrentSoftApCapability.getSupportedChannelList(staBand))
++                .noneMatch(channel -> channel == staChannel)) {
++            return 0;
++        }
++        for (int apBand : SoftApConfiguration.BAND_TYPES) {
++            if ((apBands & apBand) == 0) {
++                continue;
++            }
++            List<Integer> combination = Arrays.asList(
++                    ApConfigUtil.apConfig2wifiScannerBand(staBand),
++                    ApConfigUtil.apConfig2wifiScannerBand(apBand));
++            if (!mWifiNative.isBandCombinationSupported(staInterface, combination)) {
++                return staBand;
++            }
++        }
++        return 0;
++    }
++
++    /**
++     * Returns {@code apBands} with the band of every STA connection the AP must share added, so
++     * that a single-radio chip runs the AP on the STA's channel rather than switching between
++     * two channels. See {@link #getStaBandTheApMustShare}.
++     */
++    private @SoftApConfiguration.BandType int addStaBandsTheApMustShare(
++            @SoftApConfiguration.BandType int apBands) {
++        int bands = apBands;
++        for (ClientModeManager cmm : mActiveModeWarden.getClientModeManagers()) {
++            bands |= getStaBandTheApMustShare(cmm, bands);
++        }
++        return bands;
++    }
++
++    /**
++     * Whether the AP's band and channel are left to the driver's ACS, which is what places the AP
++     * on a connected STA's channel.
++     */
++    private boolean isApChannelChosenByDriverAcs() {
++        return SdkLevel.isAtLeastS()
++                && !isBridgeRequired()
++                && mCurrentSoftApConfiguration.getChannel() == 0
++                && mCurrentSoftApCapability.areFeaturesSupported(
++                        SoftApCapability.SOFTAP_FEATURE_ACS_OFFLOAD);
++    }
++
++    /**
++     * Restarts a single soft AP when a STA has just connected on a band the AP cannot run beside.
++     * A STA on the AP's own band is not handled here: the driver can move the AP to the STA's
++     * channel within a band without dropping clients. Moving across bands needs hostapd to start
++     * again in another mode, so the AP is restarted and {@link #startSoftAp} adds the STA's band.
++     */
++    private void restartIfApCannotShareStaBand(@NonNull ConcreteClientModeManager cmm) {
++        if (!isApChannelChosenByDriverAcs() || mCurrentSoftApInfoMap.size() != 1) {
++            return;
++        }
++        int apFreq = mCurrentSoftApInfoMap.values().iterator().next().getFrequency();
++        int apBand = ApConfigUtil.convertFrequencyToBand(apFreq);
++        if (apBand <= 0) {
++            return;
++        }
++        int staBand = getStaBandTheApMustShare(cmm, apBand);
++        if (staBand == 0) {
++            return;
++        }
++        Log.i(getTag(), "Wi-Fi connected on band " + staBand + ", which cannot run beside the AP"
++                + " on " + apFreq + " MHz; restarting the AP to share the Wi-Fi channel");
++        mActiveModeWarden.restartSoftApForCcChange(getSoftApModeConfiguration(), mRequestorWs);
++    }
++
+     /**
+      * Start a soft AP instance as configured.
+      *
+@@ -916,6 +1012,16 @@ public class SoftApManager implements ActiveModeManager {
+         SoftApConfiguration.Builder localConfigBuilder =
+                 new SoftApConfiguration.Builder(mCurrentSoftApConfiguration);
+ 
++        if (isApChannelChosenByDriverAcs()) {
++            int apBands = mCurrentSoftApConfiguration.getBand();
++            int sharedBands = addStaBandsTheApMustShare(apBands);
++            if (sharedBands != apBands) {
++                Log.i(getTag(), "startSoftAp: bands " + apBands + " -> " + sharedBands
++                        + " so the AP can share the connected Wi-Fi channel");
++                localConfigBuilder.setBand(sharedBands);
++            }
++        }
++
+         startResult = ApConfigUtil.updateApChannelConfig(
+                 mWifiNative, mCoexManager, mResourceCache, mCountryCode,
+                 localConfigBuilder, mCurrentSoftApConfiguration, mCurrentSoftApCapability);
+@@ -2311,7 +2417,12 @@ public class SoftApManager implements ActiveModeManager {
+                                 getHighestFrequencyInstance(unavailableInstances));
+                         break;
+                     case CMD_HANDLE_WIFI_CONNECTED:
+-                        if (!isBridgeRequired() || mCurrentSoftApInfoMap.size() != 2) {
++                        if (!isBridgeRequired()) {
++                            restartIfApCannotShareStaBand(
++                                    (ConcreteClientModeManager) message.obj);
++                            break;
++                        }
++                        if (mCurrentSoftApInfoMap.size() != 2) {
+                             Log.d(getTag(), "Ignore wifi connected in single AP state");
+                             break;
+                         }
