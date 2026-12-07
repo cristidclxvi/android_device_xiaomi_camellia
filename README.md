@@ -72,8 +72,9 @@ Built `userdebug`, but not a debuggable build: `ro.debuggable=0`, `ro.secure=1`,
 `ro.build.tags=release-keys`. `boot` and `vbmeta` are signed with a test key, so
 **never relock the bootloader while this is installed**.
 
-Tested on one M2103K19C by one person. The other four models are expected to
-work and nothing is known to be wrong with them, but none has been verified.
+I test on an M2103K19C only. Users have reported the M2103K19G and the
+M2103K19PG working. The two India models are expected to work and nothing is
+known to be wrong with them, but no one has reported on them yet.
 
 ## Building
 

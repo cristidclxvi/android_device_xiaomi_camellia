@@ -20,17 +20,17 @@ Redmi Note 10 5G / Redmi Note 10T 5G / POCO M3 Pro 5G
    | Model | Device | Status |
    |---|---|---|
    | `M2103K19C` | Redmi Note 10 5G (China) | **tested** |
-   | `M2103K19G` | Redmi Note 10 5G (Global) | untested |
+   | `M2103K19G` | Redmi Note 10 5G (Global) | reported working, including NFC |
    | `M2103K19I` | Redmi Note 10T 5G (India) | untested |
-   | `M2103K19PG` | POCO M3 Pro 5G (Global) | untested |
+   | `M2103K19PG` | POCO M3 Pro 5G (Global) | reported working |
    | `M2103K19PI` | POCO M3 Pro 5G (India) | untested |
 
-> **WARNING:** This ROM has only ever been installed and run on **`M2103K19C`**,
-> by one person, on one unit. The other four models are **expected** to work and
-> nothing is known to be wrong with them — one build serves all five, because
-> every variant's drivers and firmware ship together and the correct ones are
-> chosen at runtime from the hardware IDs. But "expected to work" is not the same
-> as "tested", and no one has verified them.
+> **WARNING:** I test this ROM on **`M2103K19C`** only. Users have reported it
+> working on `M2103K19G` and `M2103K19PG`. The two India models are **expected**
+> to work and nothing is known to be wrong with them: one build serves all five,
+> because every variant's drivers and firmware ship together and the correct ones
+> are chosen at runtime from the hardware IDs. But "expected to work" is not the
+> same as "tested", and no one has reported on them yet.
 >
 > If you have one of the untested models, please treat this as a first run and be
 > prepared to return to stock. Reports are very welcome — the most useful thing
