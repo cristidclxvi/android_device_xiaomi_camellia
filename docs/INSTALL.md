@@ -224,10 +224,12 @@ Reboot to recovery and sideload the newer `.zip`. There is no need to format, an
 no need to reflash `boot`. The update installs to the unused slot and switches to
 it, so your data is preserved.
 
-> **IMPORTANT: if you use Google Apps, sideload MindTheGapps again in the same
-> recovery session, before rebooting.** An update replaces the whole system, and
-> GApps live in `/product` and `/system_ext`, not in `/data`. They do **not**
-> survive the update.
+> **IMPORTANT: if you use Google Apps, install MindTheGapps again before you boot
+> into the system.** When the update finishes, recovery offers to reboot to
+> recovery to install add-ons: select **Yes**, then **Apply update** > **Apply
+> from ADB** and sideload MindTheGapps, then **Reboot system now**. An update
+> replaces the whole system, and GApps live in `/product` and `/system_ext`, not
+> in `/data`. They do **not** survive the update.
 >
 > If you reboot first and only then notice, you do not need to format. Go back
 > to recovery and sideload the add-on; your data and your Google account are
