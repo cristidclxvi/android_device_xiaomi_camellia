@@ -281,8 +281,6 @@ vendor/firmware/soc2_2_ram_bt_1_1_hdr.bin|7c1f091e8afddaf6d8df19146c277a550ab5eb
 vendor/firmware/soc2_2_ram_bt_1a_1_hdr.bin|adb55cb709ded3bf19b2dd26e19fbc369bd57f72
 
 # Bluetooth (A2DP)
-vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.1.so
-vendor/lib64/vendor.mediatek.hardware.bluetooth.audio@2.2.so
 
 # Camera
 vendor/bin/hw/camerahalserver
