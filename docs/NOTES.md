@@ -9,65 +9,53 @@ the OpenELA stable tag.
 
 ## Android 16 on a 4.14 kernel
 
-Android 16 (SDK 36) hard-requires kernel 4.19+ in several places. Left alone
-that produces a silent boot loop with no crash record anywhere, because the
-failure is an *orderly init-requested reboot*, not a panic. Nothing is written
-to pstore, ramoops or expdb.
+Android 16 (SDK 36) refuses kernels older than 5.10 in its BPF loader and in
+`netd`. On a plain 4.14 the loader exits, `reboot_on_failure` reboots the phone,
+and the result is a boot loop with no crash record anywhere: an init-requested
+reboot is not a panic, so nothing reaches pstore, ramoops or expdb.
 
-Android 14 ROMs for this device are unaffected: they are SDK 34 and the checks
-are gated on `isAtLeastV`. Same kernel, different outcome, purely on the SDK
-axis.
+Android 14 ROMs for this device are unaffected. They are SDK 34 and the checks
+are gated on the SDK level, so the same kernel boots there.
 
-The fix lives in [`../patches/connectivity_android16_on_kernel414.patch`](../patches),
-against `packages/modules/Connectivity`:
+This tree solves it in the kernel, the way the LineageOS 4.14 devices do:
 
-| File | Change | Why |
+- The kernel carries the BPF subsystem of Linux 5.10 on top of
+  4.14.357-openela. The series is taken from LineageOS's
+  `android_kernel_xiaomi_sm6150` (`lineage-24.0`), followed by BPF fixes from
+  linux-5.10.y up to 5.10.276 and the arm64 Spectre-BHB mitigation for classic
+  BPF. Every commit keeps its author and names its upstream commit; see the
+  history of
+  [android_kernel_xiaomi_camellia](https://github.com/cristidclxvi/android_kernel_xiaomi_camellia).
+- [`../product.prop`](../product.prop) sets `ro.bpf.kver_override=5.10.239`,
+  which tells the loaders which feature level to assume.
+
+With both in place `packages/modules/Connectivity` is the stock LineageOS
+module, with `reboot_on_failure` active. Measured on device on 2026-12-08: the
+loader reports kernel 5.10.239 and pins all of its netd, tethering and clat
+objects, and per-app firewall, Data Saver and hotspot tethering work.
+
+Releases up to 20261207 (rc4) ran the stock 4.14 BPF code and carried
+`connectivity_android16_on_kernel414.patch`, which turned the version checks
+into warnings and worked around `BPF_MAP_GET_NEXT_KEY` on LPM tries
+(`trie_get_next_key` only exists since 4.20). The backport replaces all of
+that, and the patch is gone.
+
+### What still does not load
+
+Three platform BPF objects fail at boot. None is needed to boot or for
+networking.
+
+| Object | Purpose | Why it fails |
 |---|---|---|
-| `bpf/loader/NetBpfLoad.cpp` | V/4.19 and 25Q2/5.4 gates `return 5`/`return 6` -> `ALOGW` | fatal exit + `reboot_on_failure` = boot loop before zygote |
-| `bpf/loader/NetBpfLoad.cpp` | drop `isAtLeastT` from the pre-4.20 BPF-UAPI degradation path | AOSP already implements this fallback for the "Xiaomi S 4.14.180 kernel uapi bug" but gates it to Android S |
-| `bpf/loader/netbpfload.35rc` | comment out `reboot_on_failure` | AOSP's own documented procedure, written in that file under "How to debug bootloops caused by 'bpfloader-failed'" |
-| `bpf/netd/BpfHandler.cpp` | same two gates -> `ALOGW` | `netd` aborted in `libnetd_updatable_init`, respawning every 5s forever |
-| `staticlibs/.../SingleWriterBpfMap.java` | tolerate `ENOTSUPP` when priming the cache; override `clear()` and `forEach()` to use the cache | see below |
+| `timeInState.bpf` | per-app CPU time by frequency | needs kernel BTF, which this kernel is built without, and uses the atomic instructions of Linux 5.12 |
+| `gpuWork.bpf` | per-app GPU time | same atomic instructions, and the `power/gpu_work_period` tracepoint does not exist because the Mali driver never emits it |
+| `fuseMedia.bpf` | FUSE passthrough | needs FUSE BPF, which 4.14 does not have |
 
-LineageOS already applies exactly this treatment to the 25Q4/5.10 gate in
-`NetBpfLoad.cpp`, so the first two changes extend an established in-tree
-pattern.
+### VINTF
 
-### The LPM_TRIE problem
-
-`local_net_access_map` is a `BPF_MAP_TYPE_LPM_TRIE`. The kernel only implemented
-`trie_get_next_key` in **4.20**; before that `BPF_MAP_GET_NEXT_KEY` returns the
-kernel-internal `ENOTSUPP` (errno 524). Any code that walks the map therefore
-fails, which crashed `system_server` during `NetworkStatsService` startup:
-
-```
-IllegalStateException: Failed to initialize local_net_access map
-Caused by: ErrnoException: nativeGetNextMapKey failed: errno 524
-```
-
-`SingleWriterBpfMap` holds an exclusive lock and a write-through cache, and is
-by construction the **sole writer** — it already serves `containsKey()` and
-`getValue()` from that cache. The patch extends the same reasoning to the three
-paths that would otherwise ask the kernel to enumerate: constructor cache
-priming, `clear()` and `forEach()`. No behaviour change on kernels that can
-iterate.
-
-`local_net_access_map` is the only LPM_TRIE in the module; every other map
-`BpfNetMaps` opens is HASH or ARRAY, which 4.14 iterates fine.
-
-### Consequence
-
-Per-app firewall and Data Saver work. The earlier claim here that cgroup BPF
-does not load on 4.14 was wrong: the cgroupskb programs are pinned and
-restrict-background is enforced, verified on device. Ordinary networking,
-including mobile data, is validated end to end.
-
-The bump to 4.14.357-openela has since been done, and it did **not** remove the
-need for these patches. Every check the Connectivity patch relaxes tests for
-4.19, 4.20 or 5.4, so no 4.14 sublevel can satisfy them, and `kernel/bpf/btf.c`
-is still absent. `PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false`
-likewise stays: the remaining blockers are `HAVE_MOVE_PMD` and `HAVE_MOVE_PUD`,
-which do not exist anywhere in 4.14.
+`PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false` stays. The remaining
+blockers are `HAVE_MOVE_PMD` and `HAVE_MOVE_PUD`, which do not exist anywhere
+in 4.14.
 
 ## Wi-Fi
 
