@@ -246,6 +246,17 @@ TARGET_KERNEL_ADDITIONAL_FLAGS += \
     LD=$(TARGET_KERNEL_CLANG_PATH)/bin/ld.lld \
     AR=$(TARGET_KERNEL_CLANG_PATH)/bin/llvm-ar
 
+# Host tools were also built against the build machine's own headers and
+# libraries on 23.2, not against prebuilts/kernel-build-tools. That matters for
+# scripts/extract-cert.c: it calls the OpenSSL ENGINE API, which the BoringSSL
+# in kernel-build-tools does not have. These come after the flags
+# vendor/lineage sets, so they replace them. Needs libssl-dev on the host, as
+# on 23.2. Interim for the same reason as above: upstream guards the ENGINE
+# calls, this kernel does not yet.
+TARGET_KERNEL_ADDITIONAL_FLAGS += \
+    HOSTCFLAGS="-I/usr/include -I/usr/include/x86_64-linux-gnu" \
+    HOSTLDFLAGS="-L/usr/lib/x86_64-linux-gnu -L/usr/lib64 -fuse-ld=lld"
+
 # Connectivity drivers are built from source rather than shipped as prebuilt
 # .ko. Entries are relative to TARGET_KERNEL_EXT_MODULE_ROOT and are built in
 # list order, which matters: gen4m, bt, gps and fmradio all import symbols from
