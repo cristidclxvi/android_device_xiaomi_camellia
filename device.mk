@@ -141,6 +141,13 @@ $(call soong_config_set,lineage_health,fast_charge_value_fast_charge,1)
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/permissions/privapp-permissions-hotword.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-hotword.xml
 
+# ION
+# Android 17 turned libion into no-ops. This kernel has no DMA-BUF heaps: the
+# stock gralloc, camera, codec and display blobs all allocate through legacy
+# ION (/dev/ion, ION_IOC_ALLOC with handles), so the real implementation has
+# to be built. The matching sepolicy is included from BoardConfig.mk.
+$(call soong_config_set_bool,libion,legacy_impl,true)
+
 # Input
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/idc/uinput-fpc.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-fpc.idc \
