@@ -130,6 +130,13 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('AHardwareBuffer_release')
         .clear_symbol_version('AHardwareBuffer_unlock'),
 
+    # Stock's libformatter.so under its new name (see the codec fixup below).
+    # The soname is set here under patchelf 0_9 and not with FIX_SONAME in
+    # proprietary-files.txt, for the reason given at libwifi-hal-mtk above.
+    'vendor/lib64/libformatter_mtk.so': blob_fixup()
+        .patchelf_version('0_9')
+        .fix_soname(),
+
     'vendor/lib64/libgoodixhwfingerprint.so': blob_fixup()
         .replace_needed('libvendor.goodix.hardware.biometrics.fingerprint@2.1.so', 'vendor.goodix.hardware.biometrics.fingerprint@2.1.so'),
 
