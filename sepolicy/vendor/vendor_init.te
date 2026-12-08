@@ -13,15 +13,13 @@ set_prop(vendor_init, vendor_camera_prop)
 # The modem File Service Daemon inside ccci_mdinit hard-codes ten host
 # roots; the tenth is /data/vendor_de/md, created by init.cccimdinit.rc.
 # Android 14 split /data/vendor_de off as vendor_userdir_file and limited
-# directory creation there to vold, so on Android 16 the directory never
-# appears and every FSD operation rooted there fails. Stock MIUI 14, which
-# these blobs were built for, labelled the tree vendor_data_file and the
-# mkdir succeeded.
+# directory creation there to vold. Up to Android 16 vendor_init could be
+# exempted through data_between_core_and_vendor_violators and allowed to
+# create the directory. Android 17 removed that exemption from the
+# neverallow in system/sepolicy/private/vold.te, so no vendor rule can
+# grant it any more.
 #
-# data_between_core_and_vendor_violators is AOSP's designated exemption
-# for exactly this class of pre-14 vendor code; it only lifts the
-# compile-time neverallow and grants nothing on its own. The allow below
-# is the whole runtime widening - create, not delete. The contents are
-# already labelled and covered by the MediaTek policy.
-typeattribute vendor_init data_between_core_and_vendor_violators;
-allow vendor_init vendor_userdir_file:dir { write add_name };
+# Consequence: a device updated from LineageOS 23.2 keeps the directory it
+# already has; on a clean install it is not created and FSD operations
+# rooted there fail, as they did before LineageOS 23.2 allowed the mkdir.
+# TODO(24.0): decide how the directory gets created on a clean install.
