@@ -58,8 +58,13 @@ blob_fixups: blob_fixups_user_type = {
         .patchelf_version('0_9')
         .fix_soname(),
 
-    ('vendor/bin/mnld',
-     'vendor/lib64/libaalservice.so',
+    # MediaTek's navigation library is shipped as libmnl_mtk: Android 17 has
+    # its own libmnl (netlink, external/libmnl) and the names collide.
+    'vendor/bin/mnld': blob_fixup()
+        .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so')
+        .replace_needed('libmnl.so', 'libmnl_mtk.so'),
+
+    ('vendor/lib64/libaalservice.so',
      'vendor/lib64/libcam.utils.sensorprovider.so'): blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
 
@@ -128,7 +133,7 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libgoodixhwfingerprint.so': blob_fixup()
         .replace_needed('libvendor.goodix.hardware.biometrics.fingerprint@2.1.so', 'vendor.goodix.hardware.biometrics.fingerprint@2.1.so'),
 
-    'vendor/lib64/libmnl.so' : blob_fixup()
+    'vendor/lib64/libmnl_mtk.so' : blob_fixup()
         .add_needed('libcutils.so'),
 
     ('vendor/lib64/libteei_daemon_vfs.so',
