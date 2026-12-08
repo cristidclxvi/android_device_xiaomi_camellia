@@ -1,10 +1,10 @@
 diff --git a/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java b/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java
-index 7f9fe21e4a..7b1854e609 100644
+index b653cddf42..216b6867df 100644
 --- a/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java
 +++ b/android/app/src/com/android/bluetooth/btservice/PhonePolicy.java
-@@ -608,7 +608,25 @@ public class PhonePolicy implements AdapterService.BluetoothStateCallback {
-             if (prevState == STATE_CONNECTING || prevState == STATE_DISCONNECTING) {
-                 mDatabaseManager.setDisconnection(device, profile);
+@@ -618,7 +618,25 @@ public class PhonePolicy implements AdapterService.BluetoothStateCallback {
+                     mStorage.onDeviceDisconnected(device, profile);
+                 }
              }
 -            handleAllProfilesDisconnected(device);
 +            // A single profile can drop while the ACL and the other profiles stay up: a
