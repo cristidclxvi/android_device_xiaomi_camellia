@@ -1,10 +1,5 @@
 # Xiaomi Redmi Note 10 5G (camellia)
 
-> **Work in progress.** This is the Android 17 (LineageOS 24.0) bring-up
-> branch. It builds, but it has not booted on a phone yet. For a working ROM
-> use the [`lineage-23.2`](../../tree/lineage-23.2) branch. The rest of this
-> README still describes 23.2.
-
 Device configuration for the Xiaomi Redmi Note 10 5G. The Redmi Note 10T 5G and
 the POCO M3 Pro 5G are the same hardware under different names and are covered
 by this tree.
