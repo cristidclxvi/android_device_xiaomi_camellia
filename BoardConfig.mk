@@ -226,37 +226,6 @@ TARGET_KERNEL_CLANG_COMPILE := true
 TARGET_KERNEL_CLANG_VERSION := r383902
 TARGET_KERNEL_CLANG_PATH := $(abspath prebuilts/clang/host/linux-x86-r383902/clang-r383902)
 
-# LineageOS 24.0 builds every kernel with LLVM=1 LLVM_IAS=1 and no longer
-# passes host tools or a GNU cross toolchain. This 4.14 Makefile predates both
-# switches: it ignores them, defaults HOSTCC to gcc, assembles with the GNU
-# assembler (-no-integrated-as) and takes nm, objcopy and strip from
-# CROSS_COMPILE. Pass what LineageOS 23.2 passed for it, with the binutils
-# 23.2 still shipped, now pulled in by the local manifest.
-#
-# Interim. The fix is in the kernel: the LLVM=1 / LLVM_IAS=1 kbuild backports
-# and the arm64 assembler fixes the LineageOS 4.14 kernels carry. Remove this
-# block when the kernel has them.
-KERNEL_GNU_BINUTILS_PREFIX := $(abspath prebuilts/gcc/linux-x86/aarch64/aarch64-linux-android-4.9/bin)/aarch64-linux-android-
-TARGET_KERNEL_ADDITIONAL_FLAGS += \
-    CROSS_COMPILE=$(KERNEL_GNU_BINUTILS_PREFIX) \
-    HOSTCC=$(TARGET_KERNEL_CLANG_PATH)/bin/clang \
-    HOSTCXX=$(TARGET_KERNEL_CLANG_PATH)/bin/clang++ \
-    HOSTAR=$(TARGET_KERNEL_CLANG_PATH)/bin/llvm-ar \
-    HOSTLD=$(TARGET_KERNEL_CLANG_PATH)/bin/ld.lld \
-    LD=$(TARGET_KERNEL_CLANG_PATH)/bin/ld.lld \
-    AR=$(TARGET_KERNEL_CLANG_PATH)/bin/llvm-ar
-
-# Host tools were also built against the build machine's own headers and
-# libraries on 23.2, not against prebuilts/kernel-build-tools. That matters for
-# scripts/extract-cert.c: it calls the OpenSSL ENGINE API, which the BoringSSL
-# in kernel-build-tools does not have. These come after the flags
-# vendor/lineage sets, so they replace them. Needs libssl-dev on the host, as
-# on 23.2. Interim for the same reason as above: upstream guards the ENGINE
-# calls, this kernel does not yet.
-TARGET_KERNEL_ADDITIONAL_FLAGS += \
-    HOSTCFLAGS="-I/usr/include -I/usr/include/x86_64-linux-gnu" \
-    HOSTLDFLAGS="-L/usr/lib/x86_64-linux-gnu -L/usr/lib64 -fuse-ld=lld"
-
 # Connectivity drivers are built from source rather than shipped as prebuilt
 # .ko. Entries are relative to TARGET_KERNEL_EXT_MODULE_ROOT and are built in
 # list order, which matters: gen4m, bt, gps and fmradio all import symbols from
