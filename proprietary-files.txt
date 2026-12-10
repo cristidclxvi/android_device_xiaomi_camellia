@@ -1266,6 +1266,44 @@ vendor/etc/init/init.vtservice_hidl.rc
 vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
 vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
 
+# Radio (modem CA certificates)
+# The modem reads these through ccci_fsd (drive R:) and copies them to
+# /data/vendor_de/md for IKEv2 (Wi-Fi calling) and TLS.
+vendor/etc/md/cacerts/ikev2/DigiCertGlobalRootCA.crt
+vendor/etc/md/cacerts/ikev2/DigiCertGlobalRootG2.crt
+vendor/etc/md/cacerts/ikev2/DigiCertGlobalRootG3.crt
+vendor/etc/md/cacerts/ikev2/Entrust.net_Certification_Authority_2048.cer
+vendor/etc/md/cacerts/ikev2/EntrustRootCertificationAuthorityG2_root.crt
+vendor/etc/md/cacerts/ikev2/GeoTrust_PCA_G3_Root.der
+vendor/etc/md/cacerts/ikev2/GeoTrust_Primary_CA.der
+vendor/etc/md/cacerts/ikev2/GeoTrust_Primary_CA_G2_ECC.der
+vendor/etc/md/cacerts/ikev2/GlobalSign_root_CA.crt
+vendor/etc/md/cacerts/ikev2/LibertyGlobalEnterprise-Root-CA-G1.crt
+vendor/etc/md/cacerts/ikev2/Root-R3.cer
+vendor/etc/md/cacerts/ikev2/Root_CA_1003.crt
+vendor/etc/md/cacerts/ikev2/VeriSignClass3G4.der
+vendor/etc/md/cacerts/ikev2/VeriSignClass3G5.der
+vendor/etc/md/cacerts/ikev2/VeriSignUniversalRootCertification.der
+vendor/etc/md/cacerts/ikev2/thawte.der
+vendor/etc/md/cacerts/tls/AAACertificateServices.crt
+vendor/etc/md/cacerts/tls/CertumCA.crt
+vendor/etc/md/cacerts/tls/CertumOrganizationValidationCASHA2.crt
+vendor/etc/md/cacerts/tls/CertumTrustedNetworkCA.crt
+vendor/etc/md/cacerts/tls/CyberTrustJapanPublicCAG3.crt
+vendor/etc/md/cacerts/tls/DigiCertGlobalRootCA.crt
+vendor/etc/md/cacerts/tls/DigiCertSHA2SecureServerCA.crt
+vendor/etc/md/cacerts/tls/DomenySslDvCertificationAuthority.crt
+vendor/etc/md/cacerts/tls/EntrustCertificationAuthorityL1K.cer
+vendor/etc/md/cacerts/tls/EntrustRootCertificationAuthority.crt
+vendor/etc/md/cacerts/tls/EntrustRootCertificationAuthorityG2.crt
+vendor/etc/md/cacerts/tls/GoDaddyRootCertificateAuthorityG2.crt
+vendor/etc/md/cacerts/tls/GoDaddySecureCertificateAuthorityG2.crt
+vendor/etc/md/cacerts/tls/KPN_BV_PKIoverheid_Organisatie_Server_CA-G3_2019.cer
+vendor/etc/md/cacerts/tls/StaatDerNederlanderEVRootCA.crt
+vendor/etc/md/cacerts/tls/StaatderNederlandenOrganisatieServicesCA-G3.cer
+vendor/etc/md/cacerts/tls/StaatderNederlandenRootCA-G3.cer
+vendor/etc/md/cacerts/tls/USERTrustRSACertificationAuthority.crt
+
 # Secure Element
 vendor/bin/hw/android.hardware.secure_element@1.2-service-mediatek
 vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc
