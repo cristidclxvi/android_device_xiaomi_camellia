@@ -1,8 +1,8 @@
-# Install LineageOS 23.2 on camellia
+# Install LineageOS 24.0 on camellia
 
 Redmi Note 10 5G / Redmi Note 10T 5G / POCO M3 Pro 5G
 
-> **WARNING:** The provided instructions are for LineageOS 23.2. These will only
+> **WARNING:** The provided instructions are for LineageOS 24.0. These will only
 > work if you follow every section and step precisely.
 > **Do not continue after something fails!**
 
@@ -163,7 +163,7 @@ clean failure.
      sideload.
    - On the host machine, sideload the package using:
      ```
-     adb -d sideload /path/to/lineage-23.2-<date>-UNOFFICIAL-camellia.zip
+     adb -d sideload /path/to/lineage-24.0-<date>-UNOFFICIAL-camellia.zip
      ```
 
 > **NOTE:** Recovery will warn that the package *"will downgrade your system"*.
@@ -188,13 +188,13 @@ clean failure.
 > can skip this whole section!
 
 > **WARNING:** If you want to install the Google Apps add-on package, use
-> **MindTheGapps** for the **arm64** architecture and **Android 16**. This add-on
+> **MindTheGapps** for the **arm64** architecture and **Android 17**. This add-on
 > needs to be installed **before booting into LineageOS for the first time!**
 
 1. Click **Apply update**, then **Apply from ADB**, then run for each of those
    packages in sequence:
    ```
-   adb -d sideload /path/to/MindTheGapps-16.0.0-arm64-<date>.zip
+   adb -d sideload /path/to/MindTheGapps-17.0.0-arm64-<date>.zip
    ```
 
    When presented with a screen that says `Signature verification failed`, click

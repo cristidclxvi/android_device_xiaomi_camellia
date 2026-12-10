@@ -42,10 +42,11 @@ readers, both backlight ICs, all five display panels and every camera module
 combination are compiled in and selected at boot from the bootloader's hardware
 IDs.
 
-## Unofficial LineageOS 23.2
+## Unofficial LineageOS 24.0
 
 This tree is not part of official LineageOS, and no official build exists for
-this device.
+this device. This branch is Android 17. Android 16 is on the
+[`lineage-23.2`](../../tree/lineage-23.2) branch.
 
 - Downloads and checksums: [Releases](../../releases)
 - Installing: [docs/INSTALL.md](docs/INSTALL.md)
@@ -68,6 +69,9 @@ this device.
 | Wi-Fi hotspot including tethered DNS | works |
 | 32-bit apps (`armeabi-v7a`) | works |
 
+The table is the 23.2 state. On 24.0 everything in it was tested again except
+FM radio, the IR blaster and NFC.
+
 Built `userdebug`, but not a debuggable build: `ro.debuggable=0`, `ro.secure=1`,
 `ro.build.tags=release-keys`. `boot` and `vbmeta` are signed with a test key, so
 **never relock the bootloader while this is installed**.
@@ -79,16 +83,16 @@ known to be wrong with them, but no one has reported on them yet.
 ## Building
 
 The kernel is not in the LineageOS organisation, so it needs a local manifest.
-Save this as `.repo/local_manifests/camellia.xml` in a `lineage-23.2` tree:
+Save this as `.repo/local_manifests/camellia.xml` in a `lineage-24.0` tree:
 
 ```xml
 <manifest>
   <project name="cristidclxvi/android_device_xiaomi_camellia"
-           path="device/xiaomi/camellia" remote="github" revision="lineage-23.2" />
+           path="device/xiaomi/camellia" remote="github" revision="lineage-24.0" />
   <project name="cristidclxvi/android_kernel_xiaomi_camellia"
-           path="kernel/xiaomi/camellia" remote="github" revision="lineage-23.2" />
+           path="kernel/xiaomi/camellia" remote="github" revision="lineage-24.0" />
   <project name="cristidclxvi/android_kernel_modules_xiaomi_camellia"
-           path="kernel/xiaomi/vendor" remote="github" revision="lineage-23.2" />
+           path="kernel/xiaomi/vendor" remote="github" revision="lineage-24.0" />
   <project name="LineageOS/android_device_mediatek_sepolicy_vndr"
            path="device/mediatek/sepolicy_vndr" remote="github" />
   <project name="LineageOS/android_hardware_mediatek"
@@ -100,13 +104,16 @@ Save this as `.repo/local_manifests/camellia.xml` in a `lineage-23.2` tree:
        IRadio/imsAospSlot1|2 instances the MTK RIL registers. Without it no
        ImsService is bound and calls fall back to GSM instead of using VoLTE.
        Pinned to a SHA on purpose: the payload is a prebuilt APK that gets our
-       platform signature, so it must not change under us. -->
+       platform signature, so it must not change under us. The APK was built
+       for Android 16. It registers and carries VoLTE calls on 17. -->
   <project name="cristidclxvi/android_vendor_mediatek_ims"
            path="vendor/mediatek/ims" remote="github"
            revision="32a265afc6a297b20e8c8a4c870133de0e188884" />
 
-  <!-- Kernel toolchain. LineageOS ships clang r547379 and newer; this 4.14
-       tree needs r383902, which AOSP keeps only on its Android 12 branches. -->
+  <!-- Kernel compiler. LineageOS ships clang r547379 and newer; this 4.14
+       tree needs r383902, which AOSP keeps only on its Android 12 branches.
+       Nothing else is needed: the kernel builds with LLVM=1 LLVM_IAS=1, so no
+       GCC and no GNU binutils. -->
   <project name="platform/prebuilts/clang/host/linux-x86"
            path="prebuilts/clang/host/linux-x86-r383902"
            remote="aosp" revision="refs/tags/android-12.1.0_r27"
@@ -128,7 +135,7 @@ LineageOS manifest already provides and they are not optional. Then:
 
 ```
 source build/envsetup.sh
-lunch lineage_camellia-bp4a-userdebug
+lunch lineage_camellia-cp2a-userdebug
 mka bacon
 ```
 
@@ -143,8 +150,8 @@ not published, so your own build gets whichever keys you sign it with.
 
 ## Related
 
-- Kernel: [android_kernel_xiaomi_camellia](https://github.com/cristidclxvi/android_kernel_xiaomi_camellia) — 4.14.357-openela, branch `lineage-23.2`
-- Connectivity modules: [android_kernel_modules_xiaomi_camellia](https://github.com/cristidclxvi/android_kernel_modules_xiaomi_camellia), branch `lineage-23.2`
+- Kernel: [android_kernel_xiaomi_camellia](https://github.com/cristidclxvi/android_kernel_xiaomi_camellia) — 4.14.357-openela, branch `lineage-24.0`
+- Connectivity modules: [android_kernel_modules_xiaomi_camellia](https://github.com/cristidclxvi/android_kernel_modules_xiaomi_camellia), branch `lineage-24.0`
 
 The kernel branch started from MiCode's `camellian-t-oss` drop and has since
 been merged up to the OpenELA 4.14.357 stable tag, so the MediaTek and Xiaomi
@@ -152,7 +159,7 @@ history is intact alongside upstream's. To see what was changed for this
 device on top of the merge:
 
 ```
-git log --oneline v4.14.357-openela..lineage-23.2
+git log --oneline v4.14.357-openela..lineage-24.0
 ```
 
 The Wi-Fi, Bluetooth, GPS, FM and WMT/FEM modules are built from the sources in
@@ -161,7 +168,7 @@ running device lists exactly what that produces.
 
 ## Credits
 
-This tree targets LineageOS 23.2 and was built against the stock MIUI 14 vendor
+This tree targets LineageOS 24.0 and was built against the stock MIUI 14 vendor
 image, but it is not the first camellia work and should not read as though it
 were.
 

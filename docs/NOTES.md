@@ -7,7 +7,7 @@ Device: Redmi Note 10 5G / Redmi Note 10T 5G / POCO M3 Pro 5G, MediaTek MT6833
 (Dimensity 700). Kernel 4.14.357-openela: MiCode's 4.14.186 drop merged up to
 the OpenELA stable tag.
 
-## Android 16 on a 4.14 kernel
+## Android 16 and 17 on a 4.14 kernel
 
 Android 16 (SDK 36) refuses kernels older than 5.10 in its BPF loader and in
 `netd`. On a plain 4.14 the loader exits, `reboot_on_failure` reboots the phone,
@@ -29,16 +29,33 @@ This tree solves it in the kernel, the way the LineageOS 4.14 devices do:
 - [`../product.prop`](../product.prop) sets `ro.bpf.kver_override=5.10.239`,
   which tells the loaders which feature level to assume.
 
-With both in place `packages/modules/Connectivity` is the stock LineageOS
-module, with `reboot_on_failure` active. Measured on device on 2026-12-08: the
-loader reports kernel 5.10.239 and pins all of its netd, tethering and clat
-objects, and per-app firewall, Data Saver and hotspot tethering work.
+With both in place the loader reports kernel 5.10.239 and pins all of its netd,
+tethering and clat objects, and per-app firewall, Data Saver and hotspot
+tethering work. Measured on device on 2026-12-08 on 23.2, where
+`packages/modules/Connectivity` is the stock LineageOS module with
+`reboot_on_failure` active, and on 2026-12-09 on 24.0. The 24.0 tree still
+carries `connectivity_netbpfload_no_reboot_on_failure.patch` from the bring-up.
+It only stops a loader failure from rebooting the phone, and the loader does
+not fail.
+
+Android 17 has the same kernel requirements as 16, so one kernel serves both.
 
 Releases up to 20261207 (rc4) ran the stock 4.14 BPF code and carried
 `connectivity_android16_on_kernel414.patch`, which turned the version checks
 into warnings and worked around `BPF_MAP_GET_NEXT_KEY` on LPM tries
 (`trie_get_next_key` only exists since 4.20). The backport replaces all of
 that, and the patch is gone.
+
+### Kernel toolchain
+
+LineageOS 24.0 builds every kernel with `LLVM=1 LLVM_IAS=1`, links its host
+tools against BoringSSL and no longer ships GNU binutils. The `lineage-24.0`
+kernel branch carries the kbuild backports for both switches, the upstream
+`sign-file` and `extract-cert` changes for BoringSSL, and three assembler
+fixes. They come from the LineageOS kernels `android_kernel_xiaomi_sm8150` and
+`android_kernel_xiaomi_mt6785` and from linux-4.19.y. The compiler is still
+clang r383902. The kernel `.config` is byte-identical to the one built with GNU
+binutils.
 
 ### What still does not load
 
@@ -250,7 +267,7 @@ the overlay were never published, which is why the binary ships.
 ## Build notes
 
 ```
-lunch lineage_camellia-bp4a-userdebug
+lunch lineage_camellia-cp2a-userdebug
 mka bacon
 ```
 
