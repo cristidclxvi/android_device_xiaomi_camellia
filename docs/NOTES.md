@@ -33,8 +33,8 @@ With both in place `packages/modules/Connectivity` is the stock LineageOS
 module, with `reboot_on_failure` active. The loader reports kernel 5.10.239
 and pins all of its netd, tethering and clat objects, and per-app firewall,
 Data Saver and hotspot tethering work. Measured on device on 23.2 and on
-24.0. Release 24.0-20261210 and the test build before it still carried a
-bring-up patch that switched `reboot_on_failure` off.
+24.0. The first two 24.0 test builds still carried a bring-up patch that
+switched `reboot_on_failure` off.
 
 Android 17 has the same kernel requirements as 16, so one kernel serves both.
 
