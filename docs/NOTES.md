@@ -29,14 +29,12 @@ This tree solves it in the kernel, the way the LineageOS 4.14 devices do:
 - [`../product.prop`](../product.prop) sets `ro.bpf.kver_override=5.10.239`,
   which tells the loaders which feature level to assume.
 
-With both in place the loader reports kernel 5.10.239 and pins all of its netd,
-tethering and clat objects, and per-app firewall, Data Saver and hotspot
-tethering work. Measured on device on 2026-12-08 on 23.2, where
-`packages/modules/Connectivity` is the stock LineageOS module with
-`reboot_on_failure` active, and on 2026-12-09 on 24.0. The 24.0 tree still
-carries `connectivity_netbpfload_no_reboot_on_failure.patch` from the bring-up.
-It only stops a loader failure from rebooting the phone, and the loader does
-not fail.
+With both in place `packages/modules/Connectivity` is the stock LineageOS
+module, with `reboot_on_failure` active. The loader reports kernel 5.10.239
+and pins all of its netd, tethering and clat objects, and per-app firewall,
+Data Saver and hotspot tethering work. Measured on device on 23.2 and on
+24.0. Release 24.0-20261210 and the test build before it still carried a
+bring-up patch that switched `reboot_on_failure` off.
 
 Android 17 has the same kernel requirements as 16, so one kernel serves both.
 
@@ -59,8 +57,9 @@ binutils.
 
 ### What still does not load
 
-Three platform BPF objects fail at boot. None is needed to boot or for
-networking.
+Three platform BPF objects do not work. None is needed to boot or for
+networking. On 24.0 `gpuWork.bpf` does load, but the Mali driver still emits
+no events for it, so it records nothing.
 
 | Object | Purpose | Why it fails |
 |---|---|---|
