@@ -1,0 +1,61 @@
+diff --git a/wpa_supplicant/events.c b/wpa_supplicant/events.c
+index 0c340ec..0beaf0c 100644
+--- a/wpa_supplicant/events.c
++++ b/wpa_supplicant/events.c
+@@ -1204,7 +1204,7 @@ static bool wpas_valid_ml_bss(struct wpa_supplicant *wpa_s, struct wpa_bss *bss)
+ }
+ 
+ 
+-int disabled_freq(struct wpa_supplicant *wpa_s, int freq)
++static int disabled_freq_cached(struct wpa_supplicant *wpa_s, int freq)
+ {
+ 	int i, j;
+ 
+@@ -1226,6 +1226,35 @@ int disabled_freq(struct wpa_supplicant *wpa_s, int freq)
+ }
+ 
+ 
++int disabled_freq(struct wpa_supplicant *wpa_s, int freq)
++{
++	struct os_reltime now;
++	int disabled = disabled_freq_cached(wpa_s, freq);
++
++	if (!disabled || !wpa_s->hw.modes || os_get_reltime(&now) < 0)
++		return disabled;
++
++	/* A vendor country-code command may update wiphy channel flags without
++	 * emitting NL80211_CMD_REG_CHANGE. In that case the driver's current
++	 * channel list differs from the one cached at supplicant startup. Check
++	 * again before rejecting a BSS, but bound the cost for channels that
++	 * really are disabled. */
++	if (wpa_s->last_channel_list_refresh.sec &&
++	    !os_reltime_expired(&now, &wpa_s->last_channel_list_refresh, 30))
++		return disabled;
++
++	wpa_s->last_channel_list_refresh = now;
++	wpa_dbg(wpa_s, MSG_DEBUG,
++		"Refresh channel list before rejecting frequency %d", freq);
++	wpa_supplicant_update_channel_list(wpa_s, NULL);
++
++	/* Keep the original decision if the driver query failed. */
++	if (!wpa_s->hw.modes || !wpa_s->hw.num_modes)
++		return disabled;
++	return disabled_freq_cached(wpa_s, freq);
++}
++
++
+ static bool wpa_scan_res_ok(struct wpa_supplicant *wpa_s, struct wpa_ssid *ssid,
+ 			    const u8 *match_ssid, size_t match_ssid_len,
+ 			    struct wpa_bss *bss, int bssid_ignore_count,
+diff --git a/wpa_supplicant/wpa_supplicant_i.h b/wpa_supplicant/wpa_supplicant_i.h
+index f6ecb4f..d9ea12d 100644
+--- a/wpa_supplicant/wpa_supplicant_i.h
++++ b/wpa_supplicant/wpa_supplicant_i.h
+@@ -1308,6 +1308,7 @@ struct wpa_supplicant {
+ 		u16 num_modes;
+ 		u16 flags;
+ 	} hw;
++	struct os_reltime last_channel_list_refresh;
+ 	unsigned int hw_capab; /* bitmap of enum local_hw_capab bits */
+ #ifdef CONFIG_MACSEC
+ 	struct ieee802_1x_kay *kay;
