@@ -1,0 +1,9 @@
+service vendor.mtk_5g_sa /vendor/bin/mtk_5g_sa
+    class late_start
+    user radio
+    group radio
+    oneshot
+    disabled
+
+on property:sys.boot_completed=1
+    start vendor.mtk_5g_sa

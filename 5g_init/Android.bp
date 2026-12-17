@@ -1,0 +1,18 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_binary {
+    name: "mtk_5g_sa",
+    vendor: true,
+    init_rc: ["mtk_5g_sa.rc"],
+    srcs: ["mtk_5g_sa.cpp"],
+    shared_libs: [
+        "libbase",
+        "libhidlbase",
+        "libutils",
+        "android.hardware.radio@1.0",
+        "vendor.mediatek.hardware.mtkradioex@3.0",
+    ],
+}

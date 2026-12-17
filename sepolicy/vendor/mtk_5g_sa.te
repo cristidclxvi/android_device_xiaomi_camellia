@@ -1,0 +1,8 @@
+type mtk_5g_sa, domain;
+type mtk_5g_sa_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(mtk_5g_sa)
+
+# Allow querying and enabling NR SA via IMtkRadioEx smartRatSwitch on mtkfusionrild
+hal_client_domain(mtk_5g_sa, hal_telephony)
+binder_call(mtk_5g_sa, rild)

@@ -32,3 +32,6 @@
 
 # Thermal
 /(vendor|system/vendor)/bin/mi_thermald                                                              u:object_r:mi_thermald_exec:s0
+
+# 5G NR SA boot helper
+/(vendor|system/vendor)/bin/mtk_5g_sa                                                                u:object_r:mtk_5g_sa_exec:s0

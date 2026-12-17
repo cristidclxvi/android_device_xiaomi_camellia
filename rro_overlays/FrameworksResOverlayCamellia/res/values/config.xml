@@ -443,8 +443,14 @@
     <!-- The max scale for the wallpaper when it's zoomed in -->
     <item type="dimen" name="config_wallpaperMaxScale">1.2</item>
 
+    <!-- Whether the device enable the standalone (SA) mode of 5G NR.-->
+    <bool name="config_telephony5gStandalone">true</bool>
+
     <!-- Whether the device enable the non-standalone (NSA) mode of 5G NR.-->
     <bool name="config_telephony5gNonStandalone">true</bool>
+
+    <!-- Device handles SIM hot-plug in RIL without requiring a reboot. -->
+    <bool name="config_hotswapCapable">true</bool>
     <!-- Auto-brightness in nits.
 
          Without this array mBrightnessLevelsNits is empty and the framework falls
