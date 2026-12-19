@@ -6,7 +6,7 @@ by this tree.
 
 ```
 #
-# Copyright (C) 2026 The LineageOS Project
+# Copyright (C) 2026 The crDroid, LineageOS Project
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -42,15 +42,7 @@ readers, both backlight ICs, all five display panels and every camera module
 combination are compiled in and selected at boot from the bootloader's hardware
 IDs.
 
-## Unofficial LineageOS 24.0
-
-This tree is not part of official LineageOS, and no official build exists for
-this device. This branch is Android 17. Android 16 is on the
-[`lineage-23.2`](../../tree/lineage-23.2) branch.
-
-- Downloads and checksums: [Releases](../../releases)
-- Installing: [docs/INSTALL.md](docs/INSTALL.md)
-- Why the tree looks the way it does: [docs/NOTES.md](docs/NOTES.md)
+## Unofficial crDroid 13
 
 ### Status
 
@@ -68,85 +60,6 @@ this device. This branch is Android 17. Android 16 is on the
 | Per-app firewall, Data Saver | works |
 | Wi-Fi hotspot including tethered DNS | works |
 | 32-bit apps (`armeabi-v7a`) | works |
-
-The table is the 23.2 state. On 24.0 everything in it was tested again except
-FM radio, the IR blaster and NFC.
-
-Built `userdebug`, but not a debuggable build: `ro.debuggable=0`, `ro.secure=1`,
-`ro.build.tags=release-keys`. `boot` and `vbmeta` are signed with a test key, so
-**never relock the bootloader while this is installed**.
-
-I test on an M2103K19C only. Users have reported the M2103K19G and the
-M2103K19PG working. The two India models are expected to work and nothing is
-known to be wrong with them, but no one has reported on them yet.
-
-## Building
-
-The kernel is not in the LineageOS organisation, so it needs a local manifest.
-Save this as `.repo/local_manifests/camellia.xml` in a `lineage-24.0` tree:
-
-```xml
-<manifest>
-  <project name="cristidclxvi/android_device_xiaomi_camellia"
-           path="device/xiaomi/camellia" remote="github" revision="lineage-24.0" />
-  <project name="cristidclxvi/android_kernel_xiaomi_camellia"
-           path="kernel/xiaomi/camellia" remote="github" revision="lineage-24.0" />
-  <project name="cristidclxvi/android_kernel_modules_xiaomi_camellia"
-           path="kernel/xiaomi/vendor" remote="github" revision="lineage-24.0" />
-  <project name="LineageOS/android_device_mediatek_sepolicy_vndr"
-           path="device/mediatek/sepolicy_vndr" remote="github" />
-  <project name="LineageOS/android_hardware_mediatek"
-           path="hardware/mediatek" remote="github" />
-  <project name="LineageOS/android_hardware_xiaomi"
-           path="hardware/xiaomi" remote="github" />
-
-  <!-- MediaTek IMS. Provides com.mediatek.ims, which binds the
-       IRadio/imsAospSlot1|2 instances the MTK RIL registers. Without it no
-       ImsService is bound and calls fall back to GSM instead of using VoLTE.
-       Pinned to a SHA on purpose: the payload is a prebuilt APK that gets our
-       platform signature, so it must not change under us. The APK was built
-       for Android 16. It registers and carries VoLTE calls on 17. -->
-  <project name="cristidclxvi/android_vendor_mediatek_ims"
-           path="vendor/mediatek/ims" remote="github"
-           revision="32a265afc6a297b20e8c8a4c870133de0e188884" />
-
-  <!-- Kernel compiler. LineageOS ships clang r547379 and newer; this 4.14
-       tree needs r383902, which AOSP keeps only on its Android 12 branches.
-       Nothing else is needed: the kernel builds with LLVM=1 LLVM_IAS=1, so no
-       GCC and no GNU binutils. -->
-  <project name="platform/prebuilts/clang/host/linux-x86"
-           path="prebuilts/clang/host/linux-x86-r383902"
-           remote="aosp" revision="refs/tags/android-12.1.0_r27"
-           clone-depth="1" />
-</manifest>
-```
-
-That branch of the toolchain also carries an `Android.mk` which the current
-build system refuses to see under `prebuilts/`, and which would pull in test
-binaries this tree does not ship. Nothing in it is meant to be built, so mark
-the directory once after syncing:
-
-```
-touch prebuilts/clang/host/linux-x86-r383902/.find-ignore
-```
-
-Apply the patches in [`patches/`](patches). They change repositories the
-LineageOS manifest already provides and they are not optional. Then:
-
-```
-source build/envsetup.sh
-lunch lineage_camellia-cp2a-userdebug
-mka bacon
-```
-
-Proprietary blobs are not included. Extract them from a device running stock
-MIUI 14 V14.0.6.0 with `./extract-files.py`.
-
-A build from these repositories is functionally identical to a release but not
-bit-identical. `CONFIG_LTO_CLANG` and `CONFIG_CFI_CLANG` make the kernel
-non-deterministic, the build date and version strings are baked into the system
-properties, and released images are signed with a private release key that is
-not published, so your own build gets whichever keys you sign it with.
 
 ## Related
 
@@ -168,9 +81,8 @@ running device lists exactly what that produces.
 
 ## Credits
 
-This tree targets LineageOS 24.0 and was built against the stock MIUI 14 vendor
-image, but it is not the first camellia work and should not read as though it
-were.
+This device tree is based on LineageOS 24.0 and adapted for crDroid 13 (Android 17).
+It uses proprietary vendor files from stock MIUI 14.
 
 Some of it is carried verbatim from the camellia tree at
 [dm700-devs/device_xiaomi_camellia](https://github.com/dm700-devs/device_xiaomi_camellia):
