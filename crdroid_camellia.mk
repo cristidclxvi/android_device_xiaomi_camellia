@@ -29,7 +29,7 @@ $(call inherit-product, device/xiaomi/camellia/device.mk)
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Device identifier (matches stock SKU detection: ro.boot.product.hardware.sku)
-PRODUCT_NAME := lineage_camellia
+PRODUCT_NAME := crdroid_camellia
 PRODUCT_DEVICE := camellia
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Redmi
