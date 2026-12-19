@@ -1,6 +1,8 @@
 #
 # Copyright (C) 2026 The LineageOS Project
+# Copyright (C) 2026 crDroid
 # Copyright (C) 2026 cristidclxvi
+# Copyright (C) 2026 wizm0hit
 #
 # SPDX-License-Identifier: Apache-2.0
 #
@@ -29,7 +31,7 @@ $(call inherit-product, device/xiaomi/camellia/device.mk)
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Device identifier (matches stock SKU detection: ro.boot.product.hardware.sku)
-PRODUCT_NAME := lineage_camellia
+PRODUCT_NAME := crdroid_camellia
 PRODUCT_DEVICE := camellia
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Redmi
@@ -44,7 +46,7 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     DeviceProduct=$(PRODUCT_DEVICE)
 
 
-# Android 16's compatibility matrix (kernel FCM version 6) cannot be satisfied
+# Android 17's compatibility matrix (kernel FCM version 6) cannot be satisfied
 # by any 4.14 kernel, so OTA kernel-requirement enforcement stays off.
 #
 # The LTS floor is no longer the problem - that was "Minimum LTS: 4.14.336" and
