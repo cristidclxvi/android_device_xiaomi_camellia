@@ -6,7 +6,7 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_camellia.mk
+    $(LOCAL_DIR)/crdroid_camellia.mk
 
 COMMON_LUNCH_CHOICES := \
     lineage_camellia-bp4a-user \
