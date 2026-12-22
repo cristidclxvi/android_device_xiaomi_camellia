@@ -361,6 +361,10 @@ PRODUCT_PACKAGES += \
     android.hardware.usb-service.mediatek \
     android.hardware.usb.gadget-service.mediatek
 
+# Telephony: turns on 5G standalone in the modem once after boot
+PRODUCT_PACKAGES += \
+    mtk_5g_sa
+
 # Vibrator
 PRODUCT_PACKAGES += \
     android.hardware.vibrator-service.mediatek
