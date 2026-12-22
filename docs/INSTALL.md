@@ -44,6 +44,12 @@ Redmi Note 10 5G / Redmi Note 10T 5G / POCO M3 Pro 5G
    either via Xiaomi's own Mi Unlock process, including their waiting
    period, or via [MTKClient](https://github.com/bkerler/mtkclient)
    without the waiting period.
+
+   > **WARNING:** MTKClient writes directly to the phone's storage. A wrong
+   > command can brick the phone or destroy its IMEI and calibration data. Back
+   > up `nvram`, `nvdata`, `nvcfg`, `persist`, `protect1`, `protect2` and
+   > `seccfg` before you write anything. Unlocking erases your data either way.
+
 6. Boot your device with the stock OS at least once and check every
    functionality.
 
