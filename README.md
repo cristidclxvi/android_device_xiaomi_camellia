@@ -69,8 +69,8 @@ this device. This branch is Android 17. Android 16 is on the
 | Wi-Fi hotspot including tethered DNS | works |
 | 32-bit apps (`armeabi-v7a`) | works |
 
-The table is the 23.2 state. On 24.0 everything in it was tested again except
-FM radio, the IR blaster and NFC.
+On 24.0 I tested everything in the table again except FM radio, the IR blaster
+and NFC. Users report all three working on the M2103K19G.
 
 Built `userdebug`, but not a debuggable build: `ro.debuggable=0`, `ro.secure=1`,
 `ro.build.tags=release-keys`. `boot` and `vbmeta` are signed with a test key, so
