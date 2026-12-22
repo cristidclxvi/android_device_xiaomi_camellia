@@ -40,8 +40,10 @@ Redmi Note 10 5G / Redmi Note 10T 5G / POCO M3 Pro 5G
 > getprop | grep -E "sku|rsc|hwc|marketname|ro.product.model"
 > ```
 > plus whether NFC, the fingerprint reader, the cameras and mobile data work.
-5. Your bootloader must already be unlocked. Unlocking is Xiaomi's own process
-   via Mi Unlock, including their waiting period, and is out of scope here.
+5. Your bootloader must already be unlocked. Unlocking can be done
+   either via Xiaomi's own Mi Unlock process, including their waiting
+   period, or via [MTKClient](https://github.com/bkerler/mtkclient)
+   without the waiting period.
 6. Boot your device with the stock OS at least once and check every
    functionality.
 
