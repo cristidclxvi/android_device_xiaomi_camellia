@@ -1,3 +1,7 @@
 # The kernel is 4.14 with the BPF subsystem backported from 5.10, as on the
 # LineageOS 4.14 devices. Tell the BPF loaders which feature level to assume.
 ro.bpf.kver_override=5.10.239
+
+# Android 17 rejects a headset that sets up AAC with a variable bit rate unless
+# the phone advertises it, and A2DP then never connects.
+persist.bluetooth.a2dp_aac.vbr_supported=true
