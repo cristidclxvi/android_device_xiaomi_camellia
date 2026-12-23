@@ -1,0 +1,32 @@
+From b72a1ee8c41e48f892e2fbb4c1b57627bcab3101 Mon Sep 17 00:00:00 2001
+From: cristidclxvi <23016388+cristidclxvi@users.noreply.github.com>
+Date: Wed, 23 Dec 2026 20:32:21 +0100
+Subject: [PATCH] Exclude a default APN whose proxy is dead
+
+It sends all traffic through a WAP proxy which no longer answers. It
+sorts before the carrier's working APN, so a new SIM can end up on it:
+connected, but with no internet.
+
+Change-Id: Ic8bf00aa709d6f844d8f63cca488a9fdcd14e8cf
+---
+ merge-apns-conf.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/merge-apns-conf.yaml b/merge-apns-conf.yaml
+index 5400b47..89affdd 100644
+--- a/merge-apns-conf.yaml
++++ b/merge-apns-conf.yaml
+@@ -17,6 +17,10 @@ excludes:
+     mnc: '11'
+     apn: ctwap
+     type: mms
++- match:
++    proxy: 10.1.89.130
++    port: '8000'
++    type: default,supl
+ overrides:
+ - match:
+     carrier: Orange MG MMS
+-- 
+2.53.0
+
