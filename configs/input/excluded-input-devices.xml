@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Input devices Android must not open: the navigation keys of the FPC and Goodix fingerprint sensors. -->
+<devices>
+    <device name="uinput-fpc" />
+    <device name="uinput-goodix" />
+</devices>
