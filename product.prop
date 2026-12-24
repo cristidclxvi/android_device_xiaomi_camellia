@@ -5,3 +5,6 @@ ro.bpf.kver_override=5.10.239
 # Android 17 rejects a headset that sets up AAC with a variable bit rate unless
 # the phone advertises it, and A2DP then never connects.
 persist.bluetooth.a2dp_aac.vbr_supported=true
+
+# Lineage Updater - static OTA JSON in this repo
+lineage.updater.uri=https://raw.githubusercontent.com/cristidclxvi/android_device_xiaomi_camellia/lineage-24.0/ota/camellia.json
