@@ -202,8 +202,9 @@ their authors.
   on `camellian`.
 - [Sushrut1101](https://github.com/Sushrut1101) for dm700-devs, and crDroid, chose
   and shipped that `gold` firmware set for camellia first.
-- [kasowskipawel-hub](https://github.com/kasowskipawel-hub) reviewed both of
-  fieldmar's pull requests on a POCO M3 Pro 5G.
+- [PawelKowalsky](https://github.com/PawelKowalsky) reviewed both of fieldmar's
+  pull requests on a POCO M3 Pro 5G.
+- [Wmakes](https://github.com/Wmakes): the MTKClient steps in the install guide.
 
 ## License
 
