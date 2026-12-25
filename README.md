@@ -77,8 +77,8 @@ Built `userdebug`, but not a debuggable build: `ro.debuggable=0`, `ro.secure=1`,
 **never relock the bootloader while this is installed**.
 
 I test on an M2103K19C only. Users have reported the M2103K19G and the
-M2103K19PG working. The two India models are expected to work and nothing is
-known to be wrong with them, but no one has reported on them yet.
+M2103K19PG working, and the M2103K19I with crDroid built from this tree. The
+M2103K19PI is expected to work, but no one has reported on it yet.
 
 ## Building
 
@@ -209,8 +209,16 @@ their authors.
   on `camellian`.
 - [Sushrut1101](https://github.com/Sushrut1101) for dm700-devs, and crDroid, chose
   and shipped that `gold` firmware set for camellia first.
-- [kasowskipawel-hub](https://github.com/kasowskipawel-hub) reviewed both of
-  fieldmar's pull requests on a POCO M3 Pro 5G.
+- [PawelKowalsky](https://github.com/PawelKowalsky) reviewed fieldmar's first two
+  pull requests on a POCO M3 Pro 5G, found why Bluetooth headsets were refused,
+  and wrote the update feed for the Updater app.
+- [Wmakes](https://github.com/Wmakes): the fix for 5 GHz Wi-Fi on channel 100, and
+  the MTKClient steps in the install guide.
+- [sksalapur](https://github.com/sksalapur): 5G standalone and SIM hotswap.
+  [FerFemNemBem](https://github.com/FerFemNemBem) found that fix and had it tested
+  on Jio.
+- [jioele](https://github.com/jioele): two kernel fixes, for `close_range()` and for
+  cgroup pressure triggers.
 
 ## License
 
