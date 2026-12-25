@@ -46,12 +46,16 @@ Redmi Note 10 5G / Redmi Note 10T 5G / POCO M3 Pro 5G
    without the waiting period.
 
    > **WARNING:** MTKClient writes directly to the phone's storage. A wrong
-   > command can brick the phone or destroy its IMEI and calibration data.
-   > Use MTKClient with caution. It's recommended to use the GUI so you don't do anything wrong.
-   > In the GUI, go to "Flash Tools" and click "Unlock bootloader".
-   > Once it's finished, close the program and reboot the phone by holding the power button.
-   > Unlocking through MTKClient won't erase your data.
-   
+   > command can brick the phone or destroy its IMEI and calibration data. Back
+   > up `nvram`, `nvdata`, `nvcfg`, `persist`, `protect1`, `protect2` and
+   > `seccfg` before you write anything.
+   >
+   > The GUI is the safer way. In "Flash Tools", click "Unlock bootloader". When
+   > it is done, close the program and hold the power button to reboot the phone.
+   >
+   > The unlock button does not erase your data itself, but back it up first.
+   > Installing this ROM formats it anyway.
+
 6. Boot your device with the stock OS at least once and check every
    functionality.
 
