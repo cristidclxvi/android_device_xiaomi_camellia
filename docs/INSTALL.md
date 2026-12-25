@@ -234,16 +234,34 @@ Click the back arrow in the top left of the screen, then **Reboot system now**.
 
 ## Updating later
 
-Reboot to recovery and sideload the newer `.zip`. There is no need to format, and
-no need to reflash `boot`. The update installs to the unused slot and switches to
-it, so your data is preserved.
+There is no need to format, and no need to reflash `boot`. The update installs to
+the unused slot and switches to it, so your data is preserved.
+
+### On the phone
+
+This keeps Google Apps. Tested on 24.0 with MindTheGapps.
+
+1. Download the newer `.zip` on the phone.
+2. Open **Settings** > **System** > **System updates**, tap **Install local
+   update** and pick the `.zip`.
+3. Tap the imported update, then **Install**. When it finishes, tap **Reboot**.
+4. After the restart, open the same screen, tap the imported update and delete it
+   from its menu. It takes 1.1 GB.
+
+Use this only between builds of the same LineageOS version. Going from 23.2 to
+24.0 needs a different MindTheGapps package, so do that from a computer.
+
+### From a computer
+
+Reboot to recovery and sideload the newer `.zip`.
 
 > **IMPORTANT: if you use Google Apps, install MindTheGapps again before you boot
 > into the system.** When the update finishes, recovery offers to reboot to
 > recovery to install add-ons: select **Yes**, then **Apply update** > **Apply
 > from ADB** and sideload MindTheGapps, then **Reboot system now**. An update
 > replaces the whole system, and GApps live in `/product` and `/system_ext`, not
-> in `/data`. They do **not** survive the update.
+> in `/data`. LineageOS does not carry them over in recovery on A/B phones, so
+> they do **not** survive a sideload.
 >
 > If you reboot first and only then notice, you do not need to format. Go back
 > to recovery and sideload the add-on; your data and your Google account are
