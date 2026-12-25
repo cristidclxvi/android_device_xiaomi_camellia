@@ -1,15 +1,15 @@
 [
   {
-    "datetime": 1798054370,
+    "datetime": 1798174013,
     "files": [
       {
-        "filename": "lineage-24.0-20261223-UNOFFICIAL-camellia.zip",
+        "filename": "lineage-24.0-20261225-UNOFFICIAL-camellia.zip",
         "os_patch_level": "2026-12-01",
         "os_sdk_level": 37,
-        "ota_property_files": "payload_metadata.bin:4428:115290,payload.bin:4428:1105658357,payload_properties.txt:1105662843:156,apex_info.pb:2045:1471,care_map.pb:3563:818,metadata:69:693,metadata.pb:830:1167",
-        "sha256": "33604cbdba87544cffc346bc16e0aff19bc17ddd66ff93fc3da665f36308870f",
-        "size": 1105666425,
-        "url": "https://github.com/cristidclxvi/android_device_xiaomi_camellia/releases/download/24.0-20261223/lineage-24.0-20261223-UNOFFICIAL-camellia.zip"
+        "ota_property_files": "payload_metadata.bin:4428:115290,payload.bin:4428:1105625309,payload_properties.txt:1105629795:156,apex_info.pb:2045:1471,care_map.pb:3563:818,metadata:69:693,metadata.pb:830:1167",
+        "sha256": "a4ac1590324b204b2824fc23a6cb26da4e8501774f325a7e12f3a8b31c386d9d",
+        "size": 1105633377,
+        "url": "https://github.com/cristidclxvi/android_device_xiaomi_camellia/releases/download/24.0-20261225/lineage-24.0-20261225-UNOFFICIAL-camellia.zip"
       }
     ],
     "type": "UNOFFICIAL",

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- An overlay and not lineage.updater.uri: a property holds 91 characters at most, this URL is longer. -->
+    <string name="updater_server_url" translatable="false">https://raw.githubusercontent.com/cristidclxvi/android_device_xiaomi_camellia/lineage-24.0/ota/{device}.json</string>
+</resources>
